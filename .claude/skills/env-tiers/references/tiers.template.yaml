@@ -1,0 +1,42 @@
+# .claude/tiers.yaml  (commit this; never put secrets or tokens here)
+repo: example
+tiers:
+  dev:
+    branch: dev
+    url: https://dev.example.com
+    deploy: { kind: worker, name: example-dev, config: wrangler.dev.jsonc }
+    bindings: { d1: example-dev, r2: null, kv: null }
+    data: synthetic
+    gate: cloudflare-access
+    deploy_trigger: cloudflare-git   # cloudflare-git | github-actions | manual
+  qa:
+    branch: qa
+    url: https://qa.example.com
+    deploy: { kind: worker, name: example-qa, config: wrangler.qa.jsonc }
+    bindings: { d1: example-qa, r2: null, kv: null }
+    data: prod-shaped-synthetic
+    gate: review-password
+    deploy_trigger: cloudflare-git
+  prod:
+    branch: main
+    url: https://example.com
+    deploy: { kind: worker, name: example, config: wrangler.jsonc }
+    bindings: { d1: example-prod, r2: null, kv: null }
+    data: real
+    gate: none
+    deploy_trigger: cloudflare-git   # merge to the production branch is the deploy
+features:
+  - id: example-feature
+    branch: feat/example-feature
+    flag: null
+    schema_change: false
+    reached: dev        # dev | qa | prod
+    promoted_to_qa: null
+    promoted_to_prod: null
+git:
+  visibility: private      # private | public (public means clean history)
+  history: messy           # messy | clean
+  promotion: merge         # pr | merge
+  auto_push: true
+ceremony: light        # light | full. Light = checks + one-line rollback + a yes.
+blocking_defects: [P0, P1]

@@ -1,0 +1,19 @@
+source: briansprrw/claude-skills@96430d8
+profile: dashboard-v2
+do-not-edit-here: change skills in the source repo, then re-sync
+skill:cf-resource-boundary
+skill:claude-md
+skill:defect-triage
+skill:defer-to-issue
+skill:dev-drift-check
+skill:durable-handoff
+skill:env-tiers
+skill:git-ops
+skill:hotfix-backport
+skill:milestone-lifecycle
+skill:next-milestone-briefing
+skill:orchestrate
+skill:production-mutation-gate
+skill:promote-to-prod
+skill:promote-to-qa
+skill:synthetic-data-guard

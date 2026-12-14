@@ -1,0 +1,29 @@
+# .claude/orchestrator-policy.yaml  (copy into a repo and edit; tune from experience)
+# The user usually follows recommendations, so the default is: decide alone when low risk,
+# otherwise batch to the user with a recommendation first.
+decide_alone:            # worker QUESTION categories the orchestrator may answer by taking the worker's recommendation
+  - naming
+  - test-layout
+  - small-refactor-inside-packet
+  - choice-among-libraries-already-in-repo
+  - follow-up-covered-by-an-earlier-user-decision
+  - trivial-merge-conflict      # imports, adjacent lines, formatting
+always_ask_user:
+  - production
+  - schema
+  - auth
+  - money
+  - secrets
+  - destructive
+  - scope
+  - dependency
+  - repo-claudemd-gated
+  - conflict-with-user-edits-in-same-function-or-hot-file
+batch_rules:
+  max_questions_per_message: 5
+  order: recommendation-first
+log_decisions: one line each in the handoff, "decided alone: <q> -> <answer>"
+escalation:
+  worker_fails: [haiku, sonnet, ask]
+  worker_over_budget: stop-and-report
+review_models: {money_auth_migration: opus}

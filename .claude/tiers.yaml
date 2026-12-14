@@ -1,0 +1,15 @@
+# Draft tier map. Verify every TODO before relying on it.
+repo: dashboard-v2
+git:
+  visibility: public
+  history: clean
+  promotion: merge        # TODO: pr or merge
+  auto_push: true
+ceremony: light           # TODO: full if data, auth or money is involved
+tiers:
+  dev:
+    note: "env.preview in wrangler.jsonc, Worker dash2-preview, deployed by .github/workflows/deploy-preview.yml after CI"
+  prod:
+    note: "Launch is a milestone. V1 stays live until Brian approves."
+boundary:
+  - dash2* resources only. V1 bindings are never allowed.
